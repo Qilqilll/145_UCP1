@@ -27,3 +27,13 @@ db.sequelize.sync()
         res.status(500).send({ message: error.message });
     }
 });
+
+app.get('/hotel', async (req, res) => {
+    try{
+        const hotels = await db.hotel.findAll();
+        res.send(hotels);
+    }
+    catch (error){
+        res.send({message : error.message});
+    }
+});
