@@ -16,3 +16,14 @@ db.sequelize.sync()
     .catch((err) => {
         console.error('DB sync error:', err);
     });
+
+    app.post('/hotel', async (req, res) => {
+    const data = req.body;
+    try {
+        const hotel = await db.hotel.create(data);
+        // Kembalikan objek yang dibuat dengan status 201
+        res.status(201).send(hotel);
+    } catch (error) {
+        res.status(500).send({ message: error.message });
+    }
+});
